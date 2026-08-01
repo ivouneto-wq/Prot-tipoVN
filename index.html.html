@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dra. Vanessa Nogueira | Clínica Odontológica</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --teal:   #0A8E8A;
+      --teal-l: #0FB9B3;
+      --mint:   #E6F7F7;
+      --white:  #FFFFFF;
+      --gray:   #F4F6F8;
+      --text:   #1C2B3A;
+      --muted:  #5A6A7A;
+      --wa:     #25D366;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,27,42,.92); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6vw;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--white); letter-spacing: .5px; }
+    .logo span { color: var(--teal-l); }
+    nav a { color: rgba(255,255,255,.78); text-decoration: none; font-size: .92rem; font-weight: 500; margin-left: 28px; transition: color .2s; }
+    nav a:hover { color: var(--teal-l); }
+    .nav-cta {
+      background: var(--wa); color: var(--white) !important; padding: 9px 20px;
+      border-radius: 50px; font-weight: 600; margin-left: 32px !important; transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .88; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, var(--navy) 0%, #142638 60%, #0A4040 100%);
+      padding: 120px 6vw 80px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(10,142,138,.22) 0%, transparent 70%);
+    }
+    .hero-content { position: relative; max-width: 620px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(10,185,179,.15); border: 1px solid rgba(10,185,179,.35);
+      color: var(--teal-l); font-size: .82rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 28px;
+    }
+    .badge::before { content: '✦'; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 22px;
+    }
+    .hero h1 span { color: var(--teal-l); }
+    .hero p { font-size: 1.1rem; color: rgba(255,255,255,.72); line-height: 1.75; margin-bottom: 40px; max-width: 500px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--wa); color: var(--white); font-weight: 700;
+      font-size: 1rem; padding: 16px 30px; border-radius: 50px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 28px rgba(37,211,102,.35);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(37,211,102,.45); }
+    .btn-wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid rgba(255,255,255,.35); color: var(--white);
+      font-weight: 600; font-size: 1rem; padding: 14px 28px; border-radius: 50px;
+      text-decoration: none; transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--teal-l); background: rgba(10,185,179,.1); }
+
+    .hero-stats {
+      margin-top: 56px; display: flex; gap: 36px; flex-wrap: wrap;
+    }
+    .stat { }
+    .stat strong { display: block; font-size: 2rem; font-weight: 700; color: var(--white); }
+    .stat span { font-size: .85rem; color: rgba(255,255,255,.55); }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 90px 6vw; }
+    .section-label {
+      display: inline-block; color: var(--teal); font-size: .8rem;
+      font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.25; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.75; max-width: 560px; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--gray); }
+    .services-header { text-align: center; margin-bottom: 56px; }
+    .services-header .section-sub { margin: 0 auto; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius); padding: 36px 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06); transition: transform .25s, box-shadow .25s;
+      border-bottom: 3px solid transparent;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(10,142,138,.12); border-bottom-color: var(--teal); }
+    .service-icon { font-size: 2.2rem; margin-bottom: 18px; }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── DIFERENCIAIS ── */
+    .diff { background: var(--white); }
+    .diff-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .diff-visual {
+      background: linear-gradient(135deg, var(--navy), #0A4040);
+      border-radius: 24px; padding: 50px 40px; color: var(--white);
+    }
+    .diff-visual h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; margin-bottom: 28px; color: var(--white); }
+    .diff-item { display: flex; gap: 14px; margin-bottom: 22px; }
+    .diff-icon { width: 44px; height: 44px; background: rgba(10,185,179,.2); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+    .diff-item p { font-size: .92rem; color: rgba(255,255,255,.78); line-height: 1.6; }
+    .diff-item strong { display: block; color: var(--white); margin-bottom: 4px; }
+    .diff-list { list-style: none; }
+    .diff-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 18px 0; border-bottom: 1px solid var(--gray); font-size: .97rem;
+    }
+    .diff-list li:last-child { border-bottom: none; }
+    .check { color: var(--teal); font-size: 1.3rem; margin-top: 1px; }
+
+    /* ── CTA WHATSAPP ── */
+    .cta-wa {
+      background: linear-gradient(135deg, #0A4040 0%, var(--navy) 100%);
+      text-align: center; padding: 90px 6vw;
+    }
+    .cta-wa h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--white); margin-bottom: 16px;
+    }
+    .cta-wa p { color: rgba(255,255,255,.7); font-size: 1.05rem; margin-bottom: 40px; }
+    .wa-big {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--wa); color: var(--white); font-weight: 700;
+      font-size: 1.15rem; padding: 20px 40px; border-radius: 50px;
+      text-decoration: none; box-shadow: 0 10px 36px rgba(37,211,102,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-big:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(37,211,102,.5); }
+    .wa-big svg { width: 26px; height: 26px; }
+    .wa-note { color: rgba(255,255,255,.5); font-size: .85rem; margin-top: 16px; }
+
+    /* ── CONTATO ── */
+    .contact { background: var(--gray); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 16px; }
+    .contact-info p { color: var(--muted); line-height: 1.75; margin-bottom: 32px; }
+    .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: .97rem; }
+    .contact-detail .ico { width: 42px; height: 42px; background: var(--mint); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-detail strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+
+    .contact-form { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: 0 2px 16px rgba(0,0,0,.06); }
+    .contact-form h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 7px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 13px 16px; border: 1.5px solid #DDE2E8;
+      border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: .97rem;
+      color: var(--text); outline: none; transition: border-color .2s;
+      background: var(--white);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%; padding: 15px; background: var(--teal); color: var(--white);
+      border: none; border-radius: 50px; font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s;
+      margin-top: 6px;
+    }
+    .form-submit:hover { background: var(--teal-l); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.55);
+      text-align: center; padding: 28px 6vw; font-size: .88rem;
+    }
+    footer span { color: var(--teal-l); }
+
+    /* ── WA FLOATING ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      background: var(--wa); color: var(--white); border-radius: 50%;
+      width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.45); text-decoration: none;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 30px; height: 30px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav a:not(.nav-cta) { display: none; }
+      .diff-inner, .contact-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .hero-btns { flex-direction: column; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Dra. <span>Vanessa</span> Nogueira</div>
+  <div>
+    <a href="#servicos">Serviços</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#contato">Contato</a>
+    <a href="https://wa.me/5511911208621?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" class="nav-cta">📱 WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">Clínica Odontológica</div>
+    <h1>Seu sorriso merece <span>cuidado de verdade.</span></h1>
+    <p>Na clínica da Dra. Vanessa Nogueira, cada paciente é tratado com atenção, técnica de ponta e um ambiente que transmite acolhimento desde o primeiro momento.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5511911208621?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <a href="#servicos" class="btn-outline">Ver serviços ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>+10</strong><span>Anos de experiência</span></div>
+      <div class="stat"><strong>+2k</strong><span>Pacientes atendidos</span></div>
+      <div class="stat"><strong>7</strong><span>Especialidades</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="services-header">
+    <span class="section-label">O que oferecemos</span>
+    <h2 class="section-title">Cuidado completo para<br>toda a família</h2>
+    <p class="section-sub">Da prevenção à estética, oferecemos tratamentos modernos com tecnologia de ponta e um time dedicado ao seu bem-estar.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Clareamento Dental</h3>
+      <p>Recupere o brilho natural do seu sorriso com técnicas seguras, eficientes e resultados visíveis já na primeira sessão.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦷</div>
+      <h3>Dentaduras e Pontes</h3>
+      <p>Soluções protéticas personalizadas para devolver função, estética e confiança com conforto e durabilidade.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔩</div>
+      <h3>Implantes Dentários</h3>
+      <p>A solução definitiva para dentes ausentes. Implantes com materiais de alta qualidade e procedimento minimamente invasivo.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💆</div>
+      <h3>Harmonização Facial</h3>
+      <p>Procedimentos que equilibram e realçam sua beleza natural com aplicação de toxina botulínica e preenchimentos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧒</div>
+      <h3>Odontopediatria</h3>
+      <p>Atendimento especializado para crianças em um ambiente lúdico e acolhedor, criando hábitos saudáveis desde cedo.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚨</div>
+      <h3>Urgência Odontológica</h3>
+      <p>Dor de dente não espera. Atendemos emergências com agilidade, cuidado e o alívio que você precisa.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🩺</div>
+      <h3>Clínico Geral</h3>
+      <p>Consultas de rotina, limpeza, restaurações e prevenção completa para manter sua saúde bucal em dia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diff" id="diferenciais">
+  <div class="diff-inner">
+    <div class="diff-visual">
+      <h3>Por que escolher a Dra. Vanessa?</h3>
+      <div class="diff-item">
+        <div class="diff-icon">🎓</div>
+        <p><strong>Especialista com formação contínua</strong>Atualização constante para oferecer os tratamentos mais modernos do mercado.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon">💙</div>
+        <p><strong>Atendimento humanizado</strong>Cada paciente é único. Ouvidmos, explicamos e tratamos com respeito e empatia.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon">⚙️</div>
+        <p><strong>Tecnologia de ponta</strong>Equipamentos modernos para diagnósticos precisos e procedimentos mais confortáveis.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon">🏠</div>
+        <p><strong>Ambiente acolhedor</strong>Clínica projetada para você se sentir seguro e confortável em cada visita.</p>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">Nossos diferenciais</span>
+      <h2 class="section-title">Saúde bucal que transforma vidas</h2>
+      <p class="section-sub" style="margin-bottom: 32px;">Mais do que tratar dentes, construímos sorrisos que fazem a diferença no dia a dia de cada paciente.</p>
+      <ul class="diff-list">
+        <li><span class="check">✔</span> Orçamento sem compromisso na primeira consulta</li>
+        <li><span class="check">✔</span> Atendimento para toda a família, de crianças a idosos</li>
+        <li><span class="check">✔</span> Parcelamento facilitado e diversas formas de pagamento</li>
+        <li><span class="check">✔</span> Agendamento rápido e fácil pelo WhatsApp</li>
+        <li><span class="check">✔</span> Sigilo, ética e responsabilidade em todos os procedimentos</li>
+        <li><span class="check">✔</span> Localização acessível e horários flexíveis</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA WHATSAPP -->
+<section class="cta-wa">
+  <span class="section-label" style="color: var(--teal-l);">Fale conosco agora</span>
+  <h2>Pronto para transformar<br>o seu sorriso?</h2>
+  <p>Agende sua consulta pelo WhatsApp de forma rápida e sem complicação.<br>Nossa equipe está pronta para te receber!</p>
+  <a href="https://wa.me/5511911208621?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Vanessa%20Nogueira." target="_blank" class="wa-big">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Agendar agora: (11) 91120-8621
+  </a>
+  <p class="wa-note">Respondemos em instantes · Seg a Sáb · Sem filas</p>
+</section>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <span class="section-label">Contato</span>
+      <h2 class="section-title">Fale com a gente</h2>
+      <p>Tem alguma dúvida ou quer saber mais sobre nossos tratamentos? Entre em contato pelo WhatsApp ou preencha o formulário ao lado.</p>
+      <div class="contact-detail">
+        <div class="ico">📱</div>
+        <div><strong>WhatsApp</strong>(11) 91120-8621</div>
+      </div>
+      <div class="contact-detail">
+        <div class="ico">🕐</div>
+        <div><strong>Horário de atendimento</strong>Segunda a Sexta: 8h – 18h | Sábado: 8h – 13h</div>
+      </div>
+      <div class="contact-detail">
+        <div class="ico">📍</div>
+        <div><strong>Localização</strong>São Paulo – SP</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Enviar mensagem</h3>
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome"/>
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" placeholder="(11) 9 0000-0000"/>
+      </div>
+      <div class="form-group">
+        <label>Serviço de interesse</label>
+        <select>
+          <option value="">Selecione...</option>
+          <option>Clareamento dental</option>
+          <option>Dentaduras e pontes</option>
+          <option>Implantes dentários</option>
+          <option>Harmonização facial</option>
+          <option>Odontopediatria</option>
+          <option>Urgência odontológica</option>
+          <option>Clínico geral</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem (opcional)</label>
+        <textarea placeholder="Conte um pouco sobre o que você precisa..."></textarea>
+      </div>
+      <button class="form-submit" onclick="window.open('https://wa.me/5511911208621?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.','_blank')">
+        Enviar pelo WhatsApp →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Dra. Vanessa Nogueira</span> · Clínica Odontológica · Todos os direitos reservados.</p>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/5511911208621?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" class="wa-float" title="Fale pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
